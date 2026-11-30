@@ -9,17 +9,9 @@
 	"automerge": false,
 	"automergeStrategy": "merge-commit",
 	"automergeType": "pr",
-	"ignoreTests": true,
 	"rebaseWhen": "conflicted",
 	"semanticCommitScope": "deps",
 	"packageRules": [
-		{
-			"packageNames": ["semantic-release"],
-			"matchPackagePatterns": ["^@semantic-release/"],
-			"semanticCommitType": "ci",
-			"semanticCommitScope": "semantic-release",
-			"automerge": true
-		},
 		{
 			"matchManagers": ["github-actions"],
 			"semanticCommitType": "ci",
@@ -35,6 +27,13 @@
 			"depTypeList": ["devDependencies"],
 			"semanticCommitType": "chore",
 			"semanticCommitScope": "dev-deps",
+			"automerge": true
+		},
+		{
+			"description": "Must come after the devDependencies rule, which would otherwise override the commit type",
+			"matchPackageNames": ["semantic-release", "/^@semantic-release\\//"],
+			"semanticCommitType": "ci",
+			"semanticCommitScope": "semantic-release",
 			"automerge": true
 		},
 		{
