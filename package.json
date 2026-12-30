@@ -48,8 +48,8 @@
     "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
-    "@bull-board/api": "^9.15.2",
-    "@bull-board/express": "^9.15.2",
+    "@bull-board/api": "^9.15.3",
+    "@bull-board/express": "^9.15.3",
     "body-parser": "^2.4.0",
     "bull": "^4.16.5",
     "bullmq": "^6.9.10",
